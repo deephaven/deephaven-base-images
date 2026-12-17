@@ -5,12 +5,14 @@
 # FlatBuffer Build
 ###############################################################################
 
-ARG FLATBUFFERS_IMAGE_BASE="debian"
+ARG FLATBUFFERS_IMAGE_BASE="debian/eol"
 ARG FLATBUFFERS_IMAGE_TAG="bullseye-slim"
 
+# Debian 11 (bullseye) is end of life and gone from deb.debian.org; debian/eol is Debian's
+# image for EOL releases, with apt already pointed at archive.debian.org.
 FROM ${FLATBUFFERS_IMAGE_BASE}:${FLATBUFFERS_IMAGE_TAG} AS flatbuffer_build
 
-ARG FLATBUFFERS_IMAGE_BASE="debian"
+ARG FLATBUFFERS_IMAGE_BASE="debian/eol"
 ARG FLATBUFFERS_IMAGE_TAG="bullseye-slim"
 
 ARG FLATBUFFERS_ARCHIVE_BASE_URL="https://api.github.com/repos/google/flatbuffers/tarball"
@@ -80,7 +82,7 @@ RUN curl -fSL "${FLATBUFFERS_ARCHIVE_BASE_URL}/${FLATBUFFERS_ARCHIVE_TAG}" -o fl
 
 FROM ${FLATBUFFERS_IMAGE_BASE}:${FLATBUFFERS_IMAGE_TAG}
 
-ARG FLATBUFFERS_IMAGE_BASE="debian"
+ARG FLATBUFFERS_IMAGE_BASE="debian/eol"
 ARG FLATBUFFERS_IMAGE_TAG="bullseye-slim"
 
 COPY --from=flatbuffer_build /usr/local/bin/flatc /usr/local/bin/flatc
